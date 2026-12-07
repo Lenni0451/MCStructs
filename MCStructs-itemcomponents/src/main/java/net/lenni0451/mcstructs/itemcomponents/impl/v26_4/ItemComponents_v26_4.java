@@ -10,6 +10,7 @@ import net.lenni0451.mcstructs.itemcomponents.impl.v1_21_2.Types_v1_21_2;
 import net.lenni0451.mcstructs.itemcomponents.impl.v1_21_6.Types_v1_21_6.Equippable;
 import net.lenni0451.mcstructs.itemcomponents.impl.v26_3.ItemComponents_v26_3;
 import net.lenni0451.mcstructs.itemcomponents.impl.v26_4.Types_v26_4.DispenseBehavior;
+import net.lenni0451.mcstructs.itemcomponents.impl.v26_4.Types_v26_4.TooltipDisplay;
 import net.lenni0451.mcstructs.registry.Holder;
 import net.lenni0451.mcstructs.registry.TagEntryList;
 import net.lenni0451.mcstructs.text.serializer.TextComponentCodec;
@@ -43,6 +44,12 @@ public class ItemComponents_v26_4 extends ItemComponents_v26_3 {
             Codec.BOOLEAN.mapCodec(Equippable.CAN_BE_SHEARED).optional().defaulted(false), Equippable::isCanBeSheared,
             this.typeSerializers.soundEvent().mapCodec(Equippable.SHEARING_SOUND).optional().defaulted(null), Equippable::getShearingSound,
             Equippable::new
+    ));
+    public final ItemComponent<TooltipDisplay> TOOLTIP_DISPLAY = this.register("tooltip_display", MapCodecMerger.codec(
+            Codec.BOOLEAN.mapCodec(TooltipDisplay.SPLIT_LINES).optional().defaulted(true), TooltipDisplay::isSplitLines,
+            Codec.BOOLEAN.mapCodec(TooltipDisplay.HIDE_TOOLTIP).optional().defaulted(false), TooltipDisplay::isHideTooltip,
+            this.getComponentCodec().listOf().mapCodec(TooltipDisplay.HIDDEN_COMPONENTS).optional().defaulted(List::isEmpty, ArrayList::new), TooltipDisplay::getHiddenComponents,
+            TooltipDisplay::new
     ));
     public final ItemComponent<Holder<List<DispenseBehavior>>> DISPENSE_BEHAVIOR = this.register("dispense_behavior", this.typeSerializers.dispenseBehaviors());
 

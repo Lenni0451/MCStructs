@@ -6,13 +6,29 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import net.lenni0451.mcstructs.converter.types.IdentifiedType;
 import net.lenni0451.mcstructs.core.Identifier;
+import net.lenni0451.mcstructs.itemcomponents.ItemComponent;
 import net.lenni0451.mcstructs.itemcomponents.impl.v1_20_5.Types_v1_20_5;
 import net.lenni0451.mcstructs.registry.Holder;
 import net.lenni0451.mcstructs.registry.RegistryEntry;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Types_v26_4 {
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class TooltipDisplay {
+        public static final String SPLIT_LINES = "split_lines";
+        public static final String HIDE_TOOLTIP = "hide_tooltip";
+        public static final String HIDDEN_COMPONENTS = "hidden_components";
+
+        private boolean splitLines = true;
+        private boolean hideTooltip = false;
+        private List<ItemComponent<?>> hiddenComponents = new ArrayList<>();
+    }
 
     @Data
     @NoArgsConstructor

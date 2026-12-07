@@ -106,8 +106,8 @@ public class TypeSerializers_v26_4 extends TypeSerializers_v26_3 {
             codecs.put(DispenseBehavior.Type.SHOOT_PROJECTILE, MapCodecMerger.mapCodec(
                     this.vec3d().mapCodec(DispenseBehavior.ShootProjectile.OFFSET).required(), DispenseBehavior.ShootProjectile::getOffset,
                     Codec.DOUBLE.mapCodec(DispenseBehavior.ShootProjectile.SCALE).required(), DispenseBehavior.ShootProjectile::getScale,
-                    Codec.minFloat(0).mapCodec(DispenseBehavior.ShootProjectile.UNCERTAINTY).required(), DispenseBehavior.ShootProjectile::getUncertainty,
-                    Codec.minFloat(0).mapCodec(DispenseBehavior.ShootProjectile.POWER).required(), DispenseBehavior.ShootProjectile::getPower,
+                    Codec.rangedFloat(0, 128).mapCodec(DispenseBehavior.ShootProjectile.UNCERTAINTY).required(), DispenseBehavior.ShootProjectile::getUncertainty,
+                    Codec.rangedFloat(0, 128).mapCodec(DispenseBehavior.ShootProjectile.POWER).required(), DispenseBehavior.ShootProjectile::getPower,
                     this.dispenseSound().mapCodec(DispenseBehavior.ShootProjectile.SOUND).optional().defaulted(null), DispenseBehavior.ShootProjectile::getSound,
                     DispenseBehavior.ShootProjectile::new
             ));
